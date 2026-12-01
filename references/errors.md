@@ -51,6 +51,9 @@ the list short enough to act on:
 | W006 | Underfull \hbox | loose line | cosmetic |
 | W007 | Package warning | package-specific | read it |
 | W008 | Font shape undefined | substitution | choose another shape |
+| W010 | bibtex: I didn't find a database entry for "key" | the cited key is not in any .bib | add the real entry or fix the key; an unresolved citation is a finding, not something to stub out |
+| E028 | bibtex/biber: I couldn't open database file | the .bib path in the manuscript is wrong | fix the path or add the file |
+| E029 | bibtex/biber error line | malformed entry or wrong backend | read the .blg; biber and bibtex reject different things |
 | W009 | Missing character: There is no X in font | the font has no glyph; the PDF shows blanks | load ctex/xeCJK or a covering font; a warning-free compile is not a correct PDF |
 
 ## Playbook for a first look at a failing build

@@ -63,6 +63,7 @@ rebuild shows no improvement the batch is reverted and recorded under `changes.r
 | P102 | missing package/class file | install it (`tlmgr install …`, `mpm --install=…`) or vendor it next to the main `.tex` |
 | P103 | "Missing $ inserted" | wrap the math token in `$…$` or escape it; a blind wrap can change meaning |
 | P104 | brace imbalance / runaway argument | inspect the paragraph *above* the reported line |
+| P109 | a citation key the bibliography tool could not resolve | add the real .bib entry from the material, or drop the citation; never invent a reference |
 | P108 | `\includegraphics` target missing but a file with the same stem exists | rewrite the path relative to the file that contains the command, then rebuild |
 | P107 | overfull/underfull box reported by the engine | restructure the paragraph or table at the reported line range; do not scale the page |
 | P106 | CJK text without `ctex`/`xeCJK` | add the package (and a covering font); do not accept a blank-glyph PDF |

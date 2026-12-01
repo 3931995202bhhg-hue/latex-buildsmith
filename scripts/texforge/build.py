@@ -150,6 +150,9 @@ def run_bib(engine_tools, backend, main_stem, build_dir, timeout=120):
         return {"tool": backend, "status": "error", "output": f"{type(exc).__name__}: {exc}"}
 
 
+BLG_EXT = {"bibtex": ".blg", "biber": ".blg"}
+
+
 def compile_project(project, build_dir, max_passes=4, timeout=180, budget_s=420):
     """Compile to convergence.  Returns a build record (never raises)."""
     root = project["root"] if isinstance(project, dict) else project.root
@@ -207,6 +210,11 @@ def compile_project(project, build_dir, max_passes=4, timeout=180, budget_s=420)
         if n == 1 and bib_backend and bib_files:
             record["bib"] = run_bib(engines, bib_backend, main_stem.split("/")[-1],
                                     os.path.join(build_dir, main_dir))
+            blg = os.path.join(build_dir, main_dir,
+                               main_stem.split("/")[-1] + BLG_EXT.get(bib_backend, ".blg"))
+            if os.path.exists(blg):
+                record["bib"]["parsed"] = logparse.parse_blg(
+                    open(blg, "rb").read().decode("utf-8", "replace"))
         if diag["num_errors"]:
             record["diagnostics"] = diag
             record["status"] = "error"

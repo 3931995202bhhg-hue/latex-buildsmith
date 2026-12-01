@@ -55,10 +55,13 @@ def gates(build, diags, prov, project=None):
         f"{d.get('num_errors', '?')} errors")
     add("G4", "reached convergence (aux stable, no rerun request)", bool((build or {}).get("converged")),
         f"{(build or {}).get('passes') and len(build.get('passes'))} pass(es)")
+    bib_missing = ((((build or {}).get("bib") or {}).get("parsed") or {}).get("missing_entries") or [])
     add("G5", "no undefined references/citations",
-        not d.get("undefined_refs") and not (prov or {}).get("summary", {}).get("citations_missing")
-        and not (prov or {}).get("summary", {}).get("references_missing"),
-        json.dumps((prov or {}).get("summary", {})))
+        (not d.get("undefined_refs") and not bib_missing
+         and not (prov or {}).get("summary", {}).get("citations_missing")
+         and not (prov or {}).get("summary", {}).get("references_missing")),
+        json.dumps({"provenance": (prov or {}).get("summary", {}),
+                    "bib_missing_entries": bib_missing[:5]}))
     add("G6", "no static error-level diagnostics", not errs, f"{len(errs)} error diagnostics")
     nums = (prov or {}).get("summary", {})
     readable = nums.get("corpus_readable", True)

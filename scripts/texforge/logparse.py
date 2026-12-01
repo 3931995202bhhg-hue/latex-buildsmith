@@ -138,6 +138,41 @@ def _warn_classify(message):
     return None
 
 
+BLG_PATTERNS = [
+    ("W010", r"Warning--I didn't find a database entry for \"([^\"]+)\"",
+     "citation key absent from the .bib", "add the real entry or fix the key; never invent one"),
+    ("W011", r"WARN - I didn't find a database entry for '([^']+)'",
+     "citation key absent from the .bib", "add the real entry or fix the key"),
+    ("E028", r"I couldn't open (?:database file|style file) ([^\s]+)",
+     "the .bib or .bst file named in the manuscript does not exist",
+     "fix the path or add the file next to the main .tex"),
+    ("E029", r"^(?:Error--|ERROR - )(.+)$",
+     "the bibliography tool reported an error", "read the .blg log; usually a malformed entry"),
+]
+
+
+def parse_blg(text):
+    """Classify a bibtex/biber log (.blg) into the same shape as parse_log."""
+    lines = text.splitlines()
+    errors, warnings = [], []
+    for i, line in enumerate(lines):
+        stripped = line.strip()
+        for code, pat, cause, fix in BLG_PATTERNS:
+            m = re.search(pat, stripped)
+            if not m:
+                continue
+            item = {"code": code, "message": stripped[:240], "cause": cause, "fix": fix,
+                    "detail": m.group(1) if m.groups() else "", "log_line": i + 1}
+            if code.startswith("E"):
+                errors.append(item)
+            else:
+                warnings.append(item)
+            break
+    return {"errors": errors, "warnings": warnings,
+            "missing_entries": sorted({w["detail"] for w in warnings if w["code"] in ("W010", "W011")}),
+            "num_errors": len(errors), "num_warnings": len(warnings)}
+
+
 def parse_log(text, main_tex="main.tex"):
     lines = text.splitlines()
     errors, warnings = [], []

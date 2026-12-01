@@ -442,6 +442,15 @@ def repair_rounds(work, proj, out_dir, deadline, max_rounds=3, engine=None,
 
     proposed = [p.as_dict() for p in patch.from_static(work, proj, diags) if p.tier == "B"]
     proposed += [p.as_dict() for p in patch.from_errors(work, proj, rec) if p.tier == "B"]
+    bib_parsed = ((rec.get("bib") or {}).get("parsed") or {})
+    for key in (bib_parsed.get("missing_entries") or [])[:20]:
+        proposed.append({
+            "rule": "P109", "tier": "B", "file": proj.main_tex, "line": 0,
+            "before": "", "after": "", "kind": "proposal",
+            "rationale": (f"citation key '{key}' is not in the bibliography database: add the real "
+                          f"entry from the material, or remove the citation. The skill will not "
+                          f"invent a reference."),
+        })
     for item in ((rec.get("diagnostics") or {}).get("overfull_items") or [])[:12]:
         proposed.append({
             "rule": "P107", "tier": "B", "file": proj.main_tex, "line": item["line_start"],
