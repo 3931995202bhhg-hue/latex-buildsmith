@@ -143,6 +143,31 @@
    ],
    "max_root": 1,
    "why": "extra } in \\caption owns the emergency stop"
+  },
+  {
+   "id": "17_environment_ended_by_end",
+   "text": "This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex)\n restricted \\write18 enabled.\nentering extended mode\n file:line:error style messages enabled.\n**./main.tex\n(./main.tex\nLaTeX2e <2025-11-01>\n! LaTeX Error: \\begin{itemize} on input line 12 ended by \\end{document}.\n\nSee the LaTeX manual or LaTeX Companion for explanation.\nl.20 \\end{document}\n                   \nYour command was ignored.\n ) \nNo pages of output.\nTranscript written on main.log.\n",
+   "codes": [
+    "E027"
+   ],
+   "max_root": 1,
+   "why": "unclosed itemize, reported at \\end{document}"
+  },
+  {
+   "id": "18_paragraph_ended",
+   "text": "This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex)\n restricted \\write18 enabled.\nentering extended mode\n file:line:error style messages enabled.\n**./main.tex\n(./main.tex\nLaTeX2e <2025-11-01>\n! Paragraph ended before \\caption was complete.\n<to be read again> \n                   \\par \nl.44 \\caption{Results of the experiment\n                                      \nI suspect you've forgotten a `}', causing me to apply this\ncontrol sequence to too much text.\n ) \nNo pages of output.\nTranscript written on main.log.\n",
+   "codes": [
+    "E026"
+   ],
+   "max_root": 1,
+   "why": "unclosed \\caption argument swallows the paragraph"
+  },
+  {
+   "id": "19_refs_and_overfull",
+   "text": "This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex)\n restricted \\write18 enabled.\nentering extended mode\n file:line:error style messages enabled.\n**./main.tex\n(./main.tex\nLaTeX2e <2025-11-01>\n(./main.aux)\nLaTeX Warning: Reference `tab:results' on page 2 undefined on input line 31.\n\nOverfull \\hbox (18.7pt too wide) in paragraph at lines 40--42\n[]\\T1/cmr/m/n/10 a table that is wider than the text block\n\nLaTeX Warning: There were undefined references.\n\nOutput written on main.pdf (4 pages, 51234 bytes).\n ) \nNo pages of output.\nTranscript written on main.log.\n",
+   "codes": [],
+   "max_root": 0,
+   "why": "compiles; undefined reference plus an overfull box"
   }
  ],
  "static_cases": [
@@ -152,7 +177,8 @@
    "expect_codes": [
     "S007"
    ],
-   "note": "3 cells in a 2-column tabular"
+   "note": "3 cells in a 2-column tabular",
+   "extra_files": {}
   },
   {
    "id": "s_package_order",
@@ -160,7 +186,8 @@
    "expect_codes": [
     "S011"
    ],
-   "note": "hyperref before booktabs/amsmath"
+   "note": "hyperref before booktabs/amsmath",
+   "extra_files": {}
   },
   {
    "id": "s_label_caption",
@@ -169,7 +196,8 @@
     "S019",
     "S003"
    ],
-   "note": "label before caption, plus a missing label"
+   "note": "label before caption, plus a missing label",
+   "extra_files": {}
   },
   {
    "id": "s_braces_and_math",
@@ -179,7 +207,8 @@
     "S006",
     "S009"
    ],
-   "note": "unclosed brace, odd $, bare underscore"
+   "note": "unclosed brace, odd $, bare underscore",
+   "extra_files": {}
   },
   {
    "id": "s_graphics_missing",
@@ -187,13 +216,26 @@
    "expect_codes": [
     "S008"
    ],
-   "note": "figure file absent"
+   "note": "figure file absent",
+   "extra_files": {}
   },
   {
    "id": "s_clean",
    "tex": "\\documentclass{article}\n\\usepackage{amsmath}\n\\usepackage[hidelinks]{hyperref}\n\\usepackage{booktabs}\n\\title{A clean manuscript}\n\\author{A. Author}\n\\begin{document}\n\\maketitle\n\\begin{abstract}\nShort abstract.\n\\end{abstract}\n\\section{Introduction}\\label{sec:intro}\nSee Section~\\ref{sec:intro}. The value is $E=mc^2$.\n\\begin{table}[h]\\centering\n\\begin{tabular}{lc}\n\\toprule\nItem & Value \\\\\n\\midrule\nA & 1 \\\\\n\\bottomrule\n\\end{tabular}\n\\caption{One item.}\\label{tab:one}\n\\end{table}\n\\end{document}\n",
    "expect_codes": [],
-   "note": "a clean project must produce no error-level finding"
+   "note": "a clean project must produce no error-level finding",
+   "extra_files": {}
+  },
+  {
+   "id": "s_class_option",
+   "tex": "\\\\documentclass[twocolumn,landscape]{journalx}\n\\\\begin{document}\nText.\n\\\\end{document}\n",
+   "expect_codes": [
+    "S023"
+   ],
+   "note": "landscape is not declared by journalx.cls",
+   "extra_files": {
+    "journalx.cls": "\\\\NeedsTeXFormat{LaTeX2e}\n\\\\ProvidesClass{journalx}[2026/01/01 v1.0]\n\\\\LoadClass{article}\n\\\\DeclareOption{twocolumn}{\\\\PassOptionsToClass{\\\\CurrentOption}{article}}\n\\\\ProcessOptions\\\\relax\n"
+   }
   }
  ]
 }

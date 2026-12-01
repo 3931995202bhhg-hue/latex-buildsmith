@@ -63,6 +63,9 @@ def run_static_suite(cases):
         try:
             with io.open(os.path.join(tmp, "main.tex"), "w", encoding="utf-8", newline="\n") as f:
                 f.write(case["tex"])
+            for name, text in (case.get("extra_files") or {}).items():
+                with io.open(os.path.join(tmp, name), "w", encoding="utf-8", newline="\n") as f:
+                    f.write(text)
             proj = projectmod.probe(tmp, {})
             diags = checks.run(tmp, proj)
             got = {d["code"] for d in diags}

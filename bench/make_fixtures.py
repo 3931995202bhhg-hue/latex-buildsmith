@@ -159,6 +159,36 @@ LOGS["16_emergency_after_brace"] = (
     "! Emergency stop.\n" + FOOTER
 )
 
+LOGS["17_environment_ended_by_end"] = (
+    HEADER + "! LaTeX Error: \\begin{itemize} on input line 12 ended by \\end{document}.\n"
+    "\n"
+    "See the LaTeX manual or LaTeX Companion for explanation.\n"
+    "l.20 \\end{document}\n"
+    "                   \n"
+    "Your command was ignored.\n" + FOOTER
+)
+
+LOGS["18_paragraph_ended"] = (
+    HEADER + "! Paragraph ended before \\caption was complete.\n"
+    "<to be read again> \n                   \\par \n"
+    "l.44 \\caption{Results of the experiment\n"
+    "                                      \n"
+    "I suspect you've forgotten a `}', causing me to apply this\n"
+    "control sequence to too much text.\n" + FOOTER
+)
+
+LOGS["19_refs_and_overfull"] = (
+    HEADER + "(./main.aux)\n"
+    "LaTeX Warning: Reference `tab:results' on page 2 undefined on input line 31.\n"
+    "\n"
+    "Overfull \\hbox (18.7pt too wide) in paragraph at lines 40--42\n"
+    "[]\\T1/cmr/m/n/10 a table that is wider than the text block\n"
+    "\n"
+    "LaTeX Warning: There were undefined references.\n"
+    "\n"
+    "Output written on main.pdf (4 pages, 51234 bytes).\n" + FOOTER
+)
+
 LOG_EXPECT = {
     "01_undefined_command": (["E001"], 1, "\\toprule needs booktabs; a single root cause"),
     "02_missing_package": (["E005"], 2, "the missing .sty owns the later Emergency stop"),
@@ -177,6 +207,10 @@ LOG_EXPECT = {
     "14_warnings_only": ([], 0, "compiles with undefined ref, citation and an overfull box"),
     "15_biblatex_error": (["E022"], 1, "biblatex reports a missing database"),
     "16_emergency_after_brace": (["E003"], 1, "extra } in \\caption owns the emergency stop"),
+    "17_environment_ended_by_end": (["E027"], 1,
+                                    "unclosed itemize, reported at \\end{document}"),
+    "18_paragraph_ended": (["E026"], 1, "unclosed \\caption argument swallows the paragraph"),
+    "19_refs_and_overfull": ([], 0, "compiles; undefined reference plus an overfull box"),
 }
 
 TEX = {}
@@ -252,6 +286,18 @@ A & 1 \\
 \end{document}
 """
 
+TEX["s_class_option"] = r"""\\documentclass[twocolumn,landscape]{journalx}
+\\begin{document}
+Text.
+\\end{document}
+"""
+TEX["j_class"] = r"""\\NeedsTeXFormat{LaTeX2e}
+\\ProvidesClass{journalx}[2026/01/01 v1.0]
+\\LoadClass{article}
+\\DeclareOption{twocolumn}{\\PassOptionsToClass{\\CurrentOption}{article}}
+\\ProcessOptions\\relax
+"""
+
 STATIC_EXPECT = {
     "s_table_overflow": (["S007"], "3 cells in a 2-column tabular"),
     "s_package_order": (["S011"], "hyperref before booktabs/amsmath"),
@@ -259,6 +305,7 @@ STATIC_EXPECT = {
     "s_braces_and_math": (["S001", "S006", "S009"], "unclosed brace, odd $, bare underscore"),
     "s_graphics_missing": (["S008"], "figure file absent"),
     "s_clean": ([], "a clean project must produce no error-level finding"),
+    "s_class_option": (["S023"], "landscape is not declared by journalx.cls"),
 }
 
 cases = {
@@ -270,7 +317,8 @@ cases = {
         for k, v in LOG_EXPECT.items()
     ],
     "static_cases": [
-        {"id": k, "tex": TEX[k], "expect_codes": v[0], "note": v[1]}
+        {"id": k, "tex": TEX[k], "expect_codes": v[0], "note": v[1],
+         "extra_files": ({"journalx.cls": TEX["j_class"]} if k == "s_class_option" else {})}
         for k, v in STATIC_EXPECT.items()
     ],
 }

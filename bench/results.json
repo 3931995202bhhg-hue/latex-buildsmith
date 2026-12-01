@@ -1,10 +1,10 @@
 {
  "summary": {
-  "log_cases": 16,
-  "log_passed": 16,
+  "log_cases": 19,
+  "log_passed": 19,
   "log_accuracy": 1.0,
-  "static_cases": 6,
-  "static_passed": 6,
+  "static_cases": 7,
+  "static_passed": 7,
   "static_accuracy": 1.0,
   "cascade_control": "asserted: root-cause count per log case"
  },
@@ -212,6 +212,41 @@
    "extra_root": 0,
    "ok": true,
    "why": "extra } in \\caption owns the emergency stop"
+  },
+  {
+   "id": "17_environment_ended_by_end",
+   "want": [
+    "E027"
+   ],
+   "got": [
+    "E027"
+   ],
+   "missing": [],
+   "extra_root": 0,
+   "ok": true,
+   "why": "unclosed itemize, reported at \\end{document}"
+  },
+  {
+   "id": "18_paragraph_ended",
+   "want": [
+    "E026"
+   ],
+   "got": [
+    "E026"
+   ],
+   "missing": [],
+   "extra_root": 0,
+   "ok": true,
+   "why": "unclosed \\caption argument swallows the paragraph"
+  },
+  {
+   "id": "19_refs_and_overfull",
+   "want": [],
+   "got": [],
+   "missing": [],
+   "extra_root": 0,
+   "ok": true,
+   "why": "compiles; undefined reference plus an overfull box"
   }
  ],
  "static": [
@@ -290,6 +325,18 @@
    "missing": [],
    "ok": true,
    "note": "a clean project must produce no error-level finding"
+  },
+  {
+   "id": "s_class_option",
+   "want": [
+    "S023"
+   ],
+   "got": [
+    "S023"
+   ],
+   "missing": [],
+   "ok": true,
+   "note": "landscape is not declared by journalx.cls"
   }
  ]
 }

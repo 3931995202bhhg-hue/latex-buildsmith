@@ -188,12 +188,12 @@ taxonomy (`E0xx`, 25 classes) are catalogued in `references/rules.md` and
 
 ## Regression benchmark
 
-`scripts/bench.py` replays 16 recorded engine logs and 6 defect projects and asserts the
+`scripts/bench.py` replays 19 recorded engine logs and 7 defect projects and asserts the
 right diagnosis, including that cascades are suppressed. It is the only way to know a rule
 change did not make the classifier worse:
 
 ```bash
-python scripts/bench.py     # 16/16 log cases, 6/6 static cases; exit 0 only if green
+python scripts/bench.py     # 19/19 log cases, 7/7 static cases; exit 0 only if green
 ```
 
 Results of the last run are in `bench/results.json`; the fixture contract is in
@@ -236,7 +236,7 @@ README.md                           human-facing install/usage/design/evidence
 environment/resources.yaml          pinned runtime + bundled resources
 scripts/cli.py                      probe | static | build | new | fix | audit | run
 scripts/selftest.py                 end-to-end self test (real compile when an engine exists)
-scripts/bench.py                    regression benchmark: 16 logs + 6 defect projects
+scripts/bench.py                    regression benchmark: 19 logs + 7 defect projects
 bench/                              fixtures + cases.json + last results.json
 scripts/texforge/project.py         discovery: root file, engine, bib backend, figures
 scripts/texforge/checks.py          static rules S0xx

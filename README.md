@@ -45,9 +45,9 @@ python /skills/weekly-skill/scripts/cli.py run --input /input --out /app/output 
 |---|---|
 | 实际效果（40） | 交付可编译、可收敛的 `.tex` 工程 + PDF；11 条 gate（G1–G11）逐条给出通过/失败；`changes.json` 记录每处修改的 `file:line`、前后文与编译错误数变化 |
 | 使用增益（25） | 基准 Agent 常见的“停在第一条报错/改坏正文/只在本地编译一次”被替换为：级联抑制只看根因、补丁必须通过重编译验证、构建指纹随产物一起交付 |
-| 创新增益（15） | ①根因分类 + 级联抑制（`bench/` 16 条真实日志回归，100%）；②“补丁-重编译-回滚”闭环（`changes.rejected`）；③**段落级**来源门禁 G10 + 数字门禁 G7；④`SOURCE_DATE_EPOCH` + aux 哈希的收敛证明 |
+| 创新增益（15） | ①根因分类 + 级联抑制（`bench/` 19 条真实日志回归，100%）；②“补丁-重编译-回滚”闭环（`changes.rejected`）；③**段落级**来源门禁 G10 + 数字门禁 G7；④`SOURCE_DATE_EPOCH` + aux 哈希的收敛证明 |
 | 可靠体验（10） | 无引擎/缺宏包/缺图/缺 label/超时/多根文件均有明确状态与处置；同一工程重复运行结果一致 |
-| 生态贡献（10） | `references/` 规则与错误手册、`bench/` 可复现基准（16 日志 + 6 缺陷工程）、`examples/` 三个可运行示例、`templates/result.schema.json`、`environment/resources.yaml` 资源声明 |
+| 生态贡献（10） | `references/` 规则与错误手册、`bench/` 可复现基准（19 日志 + 7 缺陷工程）、`examples/` 三个可运行示例、`templates/result.schema.json`、`environment/resources.yaml` 资源声明 |
 
 ## Install
 
@@ -133,7 +133,7 @@ gates named — the honest outcome.
 
 The diagnosis layer has its own regression suite: `python scripts/bench.py` replays
 16 recorded engine logs (with the cascade that follows each fatal error) and 6 defect
-projects. Current result: **16/16** log cases and **6/6** static cases, with the
+projects. Current result: **19/19** log cases and **7/7** static cases, with the
 root-cause count asserted per log case. `bench/results.json` is rewritten on every run;
 `references/benchmark.md` documents what each case is testing.
 ## Design notes
