@@ -167,11 +167,23 @@ behind a rebuild. `scripts/selftest.py` exits non-zero on the first broken contr
 
 ## Repository and CI
 
+Public repository: <https://github.com/3931995202bhhg-hue/latex-buildsmith>
+
 This directory is the repository root: `SKILL.md`, `scripts/`, `references/`, `templates/`,
-`examples/`, `bench/`, `environment/`, plus `LICENSE`, `.gitignore` and a GitHub Actions
-workflow (`.github/workflows/ci.yml`). The workflow installs TeX Live on a clean Ubuntu image
-and runs `scripts/selftest.py` and `scripts/bench.py`, so the two claims are checked off this
-machine: the code paths behave, and the diagnosis layer keeps its answers.
+`examples/`, `bench/`, `environment/`, plus `LICENSE` and `.gitignore`. It also carries a
+GitHub Actions workflow (`.github/workflows/ci.yml`) that installs TeX Live on a clean Ubuntu
+image and runs `scripts/selftest.py` and `scripts/bench.py`, so the two claims are checked off
+this machine: the code paths behave, and the diagnosis layer keeps its answers.
+
+The workflow file is present in this bundle but not in the first public push: a personal access
+token without the `workflow` scope cannot create files under `.github/workflows/`. To publish
+it, push once with a `workflow`-scoped token:
+
+```bash
+git add .github/workflows/ci.yml
+git commit -m "ci: run selftest and benchmark on Ubuntu + TeX Live"
+git push
+```
 
 Publishing (maintainer step; no remote is configured in this bundle):
 
