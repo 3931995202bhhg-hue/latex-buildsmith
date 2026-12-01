@@ -1,0 +1,18 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath}
+\title{A manuscript with a bibliography}
+\author{Example Author}
+\begin{document}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+Literate programming was introduced by Knuth~\cite{knuth1984}. The idea is that a program
+should be written for humans first. This section also refers to Section~\ref{sec:method}.
+
+\section{Method}\label{sec:method}
+We follow the original description and re-implement it as a small experiment. The yield was
+82\% in three independent runs.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

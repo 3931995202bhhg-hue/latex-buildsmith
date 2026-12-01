@@ -1,0 +1,72 @@
+# Resource entry point for latex-buildsmith.
+#
+# The evaluator installs this skill directory at /skills/weekly-skill and runs the
+# official DeepSeek Harness on each fixed case. Everything below describes what the
+# skill needs in the pinned image and what it ships itself. Nothing is downloaded at
+# run time.
+version: 1.0.0
+skill:
+  name: latex-buildsmith
+  entry: SKILL.md
+  command: python scripts/cli.py run --input /input --out /app/output --work /app/work
+  python: ">=3.9"
+  third_party_python_packages: []          # standard library only
+
+preinstalled:
+  # tools the skill probes for at run time; declared here so a reviewer can see the
+  # contract. The skill degrades with an explicit status when one is missing.
+  - name: latex-compiler
+    kinds: [pdflatex, xelatex, lualatex]
+    probe: "pdflatex --version"
+    required: false
+    used_for: compiling the manuscript to convergence
+  - name: bibliography-tools
+    kinds: [bibtex, biber]
+    probe: "bibtex --version"
+    required: false
+    used_for: resolving .bib databases when the project declares one
+  - name: latexmk
+    probe: "latexmk --version"
+    required: false
+    used_for: optional single-command rebuild described in references/reproducibility.md
+  - name: tlmgr-or-mpm
+    probe: "tlmgr --version"
+    required: false
+    used_for: reporting the exact install command for a missing package
+  - name: pdf-text-tool
+    kinds: [pymupdf, pypdf, pdftotext]
+    required: false
+    used_for: reading a supplied PDF as provenance material (never as a source of numbers)
+
+bundled:
+  - path: scripts/cli.py
+    role: command line entry point
+  - path: scripts/texforge/
+    role: implementation modules (discovery, checks, build, log parsing, patches, provenance, report)
+  - path: scripts/selftest.py
+    role: end-to-end self test
+  - path: scripts/bench.py
+    role: diagnosis regression benchmark (16 logs + 6 defect projects)
+  - path: bench/
+    role: fixtures, cases.json and the last measured results
+  - path: references/
+    role: rule catalogue, error playbook, reproducibility, limits, authoring guide
+  - path: templates/result.schema.json
+    role: JSON Schema for result.json
+  - path: examples/
+    role: four runnable examples - repair (min-call), refusal (hard-case),
+          writing (write-case), bibliography (bib-case); all marked EXAMPLE
+
+limits:
+  files: "<= 50 text files"
+  per_file: "<= 500 KB"
+  total: "<= 2 MB"
+  network: none
+  symlinks: none
+
+runtime:
+  input: /input                 # case.json, task.md and the case material
+  work: /app/work               # writable scratch; the source tree is copied here
+  output: /app/output           # result.json, artifacts/, build_record.json, provenance.json, changes.json
+  default_budget_s: 600
+  enforced_deadline: true

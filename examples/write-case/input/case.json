@@ -1,0 +1,8 @@
+{
+ "case_id": "demo-case-003",
+ "task": "Write a compilable short manuscript from material/notes.md with the sections Introduction, Methods, Results, Discussion; every number must be traceable.",
+ "output_contract": {
+  "fields": ["status", "artifacts", "changes", "sources", "uncertainty"],
+  "notes": "status is one of success|partial|unable; sources must map numbers to material locations."
+ }
+}

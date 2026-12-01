@@ -1,0 +1,8 @@
+{
+ "case_id": "demo-case-bib",
+ "task": "Make the manuscript compile with its bibliography and report what changed.",
+ "output_contract": {
+  "fields": ["status", "artifacts", "changes", "sources", "build"],
+  "notes": "status is one of success|partial|unable."
+ }
+}

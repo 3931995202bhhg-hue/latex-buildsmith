@@ -1,0 +1,9 @@
+{
+ "case_id": "demo-case-001",
+ "task": "Repair the manuscript so that it compiles cleanly under the supplied template, keeping every number and citation traceable to the material.",
+ "material": ["material/notes.md"],
+ "output_contract": {
+  "fields": ["status", "artifacts", "changes", "sources", "uncertainty", "build"],
+  "notes": "All fields are required. status is one of success|partial|unable."
+ }
+}

@@ -1,0 +1,199 @@
+{
+ "version": 1,
+ "note": "Diagnosis regression fixtures. Logs are real TeX message formats; expectations are the diagnosis a competent LaTeX user would give.",
+ "log_cases": [
+  {
+   "id": "01_undefined_command",
+   "text": "This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex)\n restricted \\write18 enabled.\nentering extended mode\n file:line:error style messages enabled.\n**./main.tex\n(./main.tex\nLaTeX2e <2025-11-01>\n(./sections/intro.tex\n./sections/intro.tex:17: Undefined control sequence.\nl.17 \\toprule\n             \nThe control sequence at the end of the top line\nof your error message was never \\def'ed.\n ) \nNo pages of output.\nTranscript written on main.log.\n",
+   "codes": [
+    "E001"
+   ],
+   "max_root": 1,
+   "why": "\\toprule needs booktabs; a single root cause"
+  },
+  {
+   "id": "02_missing_package",
+   "text": "This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex)\n restricted \\write18 enabled.\nentering extended mode\n file:line:error style messages enabled.\n**./main.tex\n(./main.tex\nLaTeX2e <2025-11-01>\n! LaTeX Error: File `booktabs.sty' not found.\n\nType X to quit or <RETURN> to proceed,\nor enter new name. (Default extension: sty)\n\nEnter file name: \n! Emergency stop.\n<read *> \n         \nl.4 \\begin\n          {document}\n ) \nNo pages of output.\nTranscript written on main.log.\n",
+   "codes": [
+    "E005"
+   ],
+   "max_root": 2,
+   "why": "the missing .sty owns the later Emergency stop"
+  },
+  {
+   "id": "03_missing_dollar",
+   "text": "This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex)\n restricted \\write18 enabled.\nentering extended mode\n file:line:error style messages enabled.\n**./main.tex\n(./main.tex\nLaTeX2e <2025-11-01>\n! Missing $ inserted.\n<inserted text> \n                $\nl.33 The effect size alpha_0 was 0.42\n                                    \nI've inserted a begin-math/end-math symbol since I think\nyou left one out.\n ) \nNo pages of output.\nTranscript written on main.log.\n",
+   "codes": [
+    "E002"
+   ],
+   "max_root": 1,
+   "why": "math-only material in text mode"
+  },
+  {
+   "id": "04_extra_brace",
+   "text": "This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex)\n restricted \\write18 enabled.\nentering extended mode\n file:line:error style messages enabled.\n**./main.tex\n(./main.tex\nLaTeX2e <2025-11-01>\n! Extra }, or forgotten \\endgroup.\n\\protected@edef ... \\endgroup \\endgroup \\let \\@currsize \n                                                  \\relax \nl.58 \\section{Results}}\n                        \nI've deleted a group-closing symbol because it seems to be\nspurious.\n ) \nNo pages of output.\nTranscript written on main.log.\n",
+   "codes": [
+    "E003"
+   ],
+   "max_root": 1,
+   "why": "spurious } after \\section"
+  },
+  {
+   "id": "05_runaway_argument",
+   "text": "This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex)\n restricted \\write18 enabled.\nentering extended mode\n file:line:error style messages enabled.\n**./main.tex\n(./main.tex\nLaTeX2e <2025-11-01>\n! Runaway argument?\n{important result \\caption {The measured \\\n! Paragraph ended before \\caption was complete.\n<to be read again> \n                   \\par \nl.72 \n       \nI suspect you've forgotten a `}', causing me to apply this\ncontrol sequence to too much text.\n ) \nNo pages of output.\nTranscript written on main.log.\n",
+   "codes": [
+    "E004"
+   ],
+   "max_root": 1,
+   "why": "the 'Paragraph ended' line is the consequence of the runaway argument"
+  },
+  {
+   "id": "06_alignment_tab",
+   "text": "This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex)\n restricted \\write18 enabled.\nentering extended mode\n file:line:error style messages enabled.\n**./main.tex\n(./main.tex\nLaTeX2e <2025-11-01>\n! Misplaced alignment tab character &.\nl.24 Group & n & Mean \\\\\n                    \nI can't figure out why you would want to use a tab mark\nhere.\n ) \nNo pages of output.\nTranscript written on main.log.\n",
+   "codes": [
+    "E011"
+   ],
+   "max_root": 1,
+   "why": "& in running text"
+  },
+  {
+   "id": "07_environment_undefined",
+   "text": "This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex)\n restricted \\write18 enabled.\nentering extended mode\n file:line:error style messages enabled.\n**./main.tex\n(./main.tex\nLaTeX2e <2025-11-01>\n! LaTeX Error: Environment align undefined.\n\nSee the LaTeX manual or LaTeX Companion for explanation.\nType  H <return>  for immediate help.\n ...                                              \nl.41 \\begin{align}\n                  \nYour command was ignored.\n ) \nNo pages of output.\nTranscript written on main.log.\n",
+   "codes": [
+    "E013"
+   ],
+   "max_root": 1,
+   "why": "align without amsmath"
+  },
+  {
+   "id": "08_cant_find_file",
+   "text": "This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex)\n restricted \\write18 enabled.\nentering extended mode\n file:line:error style messages enabled.\n**./main.tex\n(./main.tex\nLaTeX2e <2025-11-01>\n! I can't find file `chapters/discussion'.\n<to be read again> \n                   \\relax \nl.88 \\include{chapters/discussion}\n                                  \nPlease type another input file name:\n! Emergency stop.\n ) \nNo pages of output.\nTranscript written on main.log.\n",
+   "codes": [
+    "E016"
+   ],
+   "max_root": 1,
+   "why": "missing \\include target owns the emergency stop"
+  },
+  {
+   "id": "09_illegal_unit",
+   "text": "This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex)\n restricted \\write18 enabled.\nentering extended mode\n file:line:error style messages enabled.\n**./main.tex\n(./main.tex\nLaTeX2e <2025-11-01>\n! Illegal unit of measure (pt inserted).\n<to be read again> \n                   \\vskip \nl.19 \\vspace{10}\n                 \nDimensions can be in units of em, ex, in, pt, pc,\ncm, mm, dd, cc, bp, or sp; but yours is a new one!\n ) \nNo pages of output.\nTranscript written on main.log.\n",
+   "codes": [
+    "E010"
+   ],
+   "max_root": 1,
+   "why": "\\vspace{10} has no unit"
+  },
+  {
+   "id": "10_double_superscript",
+   "text": "This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex)\n restricted \\write18 enabled.\nentering extended mode\n file:line:error style messages enabled.\n**./main.tex\n(./main.tex\nLaTeX2e <2025-11-01>\n! Double superscript.\n<recently read> ^\n                 \nl.27 $x^2^3$\n          \nI treat `x^1^2' essentially like `x^1{}^2'.\n ) \nNo pages of output.\nTranscript written on main.log.\n",
+   "codes": [
+    "E012"
+   ],
+   "max_root": 1,
+   "why": "x^2^3"
+  },
+  {
+   "id": "11_missing_item",
+   "text": "This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex)\n restricted \\write18 enabled.\nentering extended mode\n file:line:error style messages enabled.\n**./main.tex\n(./main.tex\nLaTeX2e <2025-11-01>\n! LaTeX Error: Something's wrong--perhaps a missing \\item.\n\nSee the LaTeX manual or LaTeX Companion for explanation.\nl.51 \\end{itemize}\n                    \nTry typing  <return>  to proceed.\n ) \nNo pages of output.\nTranscript written on main.log.\n",
+   "codes": [
+    "E018"
+   ],
+   "max_root": 1,
+   "why": "itemize without \\item"
+  },
+  {
+   "id": "12_font_not_loadable",
+   "text": "This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex)\n restricted \\write18 enabled.\nentering extended mode\n file:line:error style messages enabled.\n**./main.tex\n(./main.tex\nLaTeX2e <2025-11-01>\n! Font \\T1/ptm/m/n/10=ptmr8t at 10.0pt not loadable: Metric (TFM) file not fou\nnd.\n<to be read again> \n                   \\relax \nl.12 \\fontfamily{ptm}\\selectfont\n                                  \nI wasn't able to read the size data for this font,\n ) \nNo pages of output.\nTranscript written on main.log.\n",
+   "codes": [
+    "E015"
+   ],
+   "max_root": 1,
+   "why": "TFM missing for ptm"
+  },
+  {
+   "id": "13_capacity_exceeded",
+   "text": "This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex)\n restricted \\write18 enabled.\nentering extended mode\n file:line:error style messages enabled.\n**./main.tex\n(./main.tex\nLaTeX2e <2025-11-01>\n! TeX capacity exceeded, sorry [input stack size=5000].\n\\@nomath ...mathchardef \\mathchar@type \\numexpr -4096\n                                                  \\fi \nl.64 \\ensuremath{\\ensuremath{x}}\n                                    \nIf you really absolutely need more capacity,\n ) \nNo pages of output.\nTranscript written on main.log.\n",
+   "codes": [
+    "E008"
+   ],
+   "max_root": 1,
+   "why": "self-referencing \\ensuremath"
+  },
+  {
+   "id": "14_warnings_only",
+   "text": "This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex)\n restricted \\write18 enabled.\nentering extended mode\n file:line:error style messages enabled.\n**./main.tex\n(./main.tex\nLaTeX2e <2025-11-01>\nPackage hyperref Warning: Token not allowed in a PDF string (Unicode):\n(hyperref)                removing `math shift' on input line 31.\n\nLaTeX Warning: Reference `fig:workflow' on page 1 undefined on input line 44.\n\nLaTeX Warning: Citation `knuth84' on page 1 undefined on input line 45.\n\nLaTeX Warning: There were undefined references.\n\nOverfull \\hbox (12.3pt too wide) in paragraph at lines 60--62\n[]\\T1/cmr/m/n/10 some text that does not fit\n\n(./main.aux)\nOutput written on main.pdf (3 pages, 41234 bytes).\n ) \nNo pages of output.\nTranscript written on main.log.\n",
+   "codes": [],
+   "max_root": 0,
+   "why": "compiles with undefined ref, citation and an overfull box"
+  },
+  {
+   "id": "15_biblatex_error",
+   "text": "This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex)\n restricted \\write18 enabled.\nentering extended mode\n file:line:error style messages enabled.\n**./main.tex\n(./main.tex\nLaTeX2e <2025-11-01>\n! Package biblatex Error: File 'refs.bib' not found.\n\nSee the biblatex package documentation for explanation.\nType  H <return>  for immediate help.\n ...                                              \nl.9 \\addbibresource{refs.bib}\n                              \nThe file 'refs.bib' cannot be found.\n ) \nNo pages of output.\nTranscript written on main.log.\n",
+   "codes": [
+    "E022"
+   ],
+   "max_root": 1,
+   "why": "biblatex reports a missing database"
+  },
+  {
+   "id": "16_emergency_after_brace",
+   "text": "This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex)\n restricted \\write18 enabled.\nentering extended mode\n file:line:error style messages enabled.\n**./main.tex\n(./main.tex\nLaTeX2e <2025-11-01>\n! Argument of \\@caption has an extra }.\n<inserted text> \n                \\par \n<to be read again> \n                   }\nl.101 \\caption{Results}\n                      }\n! Emergency stop.\n ) \nNo pages of output.\nTranscript written on main.log.\n",
+   "codes": [
+    "E003"
+   ],
+   "max_root": 1,
+   "why": "extra } in \\caption owns the emergency stop"
+  }
+ ],
+ "static_cases": [
+  {
+   "id": "s_table_overflow",
+   "tex": "\\documentclass{article}\n\\begin{document}\n\\begin{table}\\centering\n\\begin{tabular}{lc}\n\\toprule\nGroup & n & Mean \\\\\n\\midrule\nA & 64 & 53.1 \\\\\n\\bottomrule\n\\end{tabular}\n\\caption{Summary}\n\\end{table}\n\\end{document}\n",
+   "expect_codes": [
+    "S007"
+   ],
+   "note": "3 cells in a 2-column tabular"
+  },
+  {
+   "id": "s_package_order",
+   "tex": "\\documentclass{article}\n\\usepackage{hyperref}\n\\usepackage{booktabs}\n\\usepackage{amsmath}\n\\begin{document}\nText.\n\\end{document}\n",
+   "expect_codes": [
+    "S011"
+   ],
+   "note": "hyperref before booktabs/amsmath"
+  },
+  {
+   "id": "s_label_caption",
+   "tex": "\\documentclass{article}\n\\begin{document}\n\\begin{figure}\n\\centering\n\\rule{1cm}{1cm}\n\\label{fig:one}\n\\caption{One}\n\\end{figure}\nSee Figure~\\ref{fig:one} and Section~\\ref{sec:missing}.\n\\end{document}\n",
+   "expect_codes": [
+    "S019",
+    "S003"
+   ],
+   "note": "label before caption, plus a missing label"
+  },
+  {
+   "id": "s_braces_and_math",
+   "tex": "\\documentclass{article}\n\\begin{document}\nThe value $\\alpha$ and a lone $ sign.\n\\section{Results\nText with unescaped underscore_name and 50\\% done.\n\\end{document}\n",
+   "expect_codes": [
+    "S001",
+    "S006",
+    "S009"
+   ],
+   "note": "unclosed brace, odd $, bare underscore"
+  },
+  {
+   "id": "s_graphics_missing",
+   "tex": "\\documentclass{article}\n\\usepackage{graphicx}\n\\begin{document}\n\\includegraphics{figures/does_not_exist.pdf}\n\\end{document}\n",
+   "expect_codes": [
+    "S008"
+   ],
+   "note": "figure file absent"
+  },
+  {
+   "id": "s_clean",
+   "tex": "\\documentclass{article}\n\\usepackage{amsmath}\n\\usepackage[hidelinks]{hyperref}\n\\usepackage{booktabs}\n\\title{A clean manuscript}\n\\author{A. Author}\n\\begin{document}\n\\maketitle\n\\begin{abstract}\nShort abstract.\n\\end{abstract}\n\\section{Introduction}\\label{sec:intro}\nSee Section~\\ref{sec:intro}. The value is $E=mc^2$.\n\\begin{table}[h]\\centering\n\\begin{tabular}{lc}\n\\toprule\nItem & Value \\\\\n\\midrule\nA & 1 \\\\\n\\bottomrule\n\\end{tabular}\n\\caption{One item.}\\label{tab:one}\n\\end{table}\n\\end{document}\n",
+   "expect_codes": [],
+   "note": "a clean project must produce no error-level finding"
+  }
+ ]
+}

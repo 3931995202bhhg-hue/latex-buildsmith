@@ -1,0 +1,36 @@
+# LaTeX build artefacts produced by running the skill on a project
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.idx
+*.ind
+*.ilg
+
+# build / run directories
+build/
+_demo/
+_t/
+.texmf-var/
+.texmf-cache/
+.texmf-home/
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# editors / OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

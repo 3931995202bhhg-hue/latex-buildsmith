@@ -1,0 +1,31 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath}
+\title{A short example manuscript}
+\author{Example Author}
+\date{2026}
+\begin{document}
+\maketitle
+
+\section{Introduction}
+We compare samples A & B under identical conditions---both were taken from the same batch.
+The yield of compound~3 was 82\% and the purity 97.5\%.
+
+\section{Results}\label{sec:results}
+{\bf The control batch} gave 61\% after 45~min at 60~C.
+Table~\ref{tab:yields} collects the two runs.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lc}
+\hline
+Batch & Yield (\%) \\
+\hline
+B & 82 \\
+Control & 61 \\
+\hline
+\end{tabular}
+\caption{Yields of the two batches.}\label{tab:yields}
+\end{table}
+
+\section{Conclusion}
+The treated batch is more productive than the control.

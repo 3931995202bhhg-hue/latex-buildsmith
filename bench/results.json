@@ -1,0 +1,295 @@
+{
+ "summary": {
+  "log_cases": 16,
+  "log_passed": 16,
+  "log_accuracy": 1.0,
+  "static_cases": 6,
+  "static_passed": 6,
+  "static_accuracy": 1.0,
+  "cascade_control": "asserted: root-cause count per log case"
+ },
+ "log": [
+  {
+   "id": "01_undefined_command",
+   "want": [
+    "E001"
+   ],
+   "got": [
+    "E001"
+   ],
+   "missing": [],
+   "extra_root": 0,
+   "ok": true,
+   "why": "\\toprule needs booktabs; a single root cause"
+  },
+  {
+   "id": "02_missing_package",
+   "want": [
+    "E005"
+   ],
+   "got": [
+    "E005"
+   ],
+   "missing": [],
+   "extra_root": 0,
+   "ok": true,
+   "why": "the missing .sty owns the later Emergency stop"
+  },
+  {
+   "id": "03_missing_dollar",
+   "want": [
+    "E002"
+   ],
+   "got": [
+    "E002"
+   ],
+   "missing": [],
+   "extra_root": 0,
+   "ok": true,
+   "why": "math-only material in text mode"
+  },
+  {
+   "id": "04_extra_brace",
+   "want": [
+    "E003"
+   ],
+   "got": [
+    "E003"
+   ],
+   "missing": [],
+   "extra_root": 0,
+   "ok": true,
+   "why": "spurious } after \\section"
+  },
+  {
+   "id": "05_runaway_argument",
+   "want": [
+    "E004"
+   ],
+   "got": [
+    "E004"
+   ],
+   "missing": [],
+   "extra_root": 0,
+   "ok": true,
+   "why": "the 'Paragraph ended' line is the consequence of the runaway argument"
+  },
+  {
+   "id": "06_alignment_tab",
+   "want": [
+    "E011"
+   ],
+   "got": [
+    "E011"
+   ],
+   "missing": [],
+   "extra_root": 0,
+   "ok": true,
+   "why": "& in running text"
+  },
+  {
+   "id": "07_environment_undefined",
+   "want": [
+    "E013"
+   ],
+   "got": [
+    "E013"
+   ],
+   "missing": [],
+   "extra_root": 0,
+   "ok": true,
+   "why": "align without amsmath"
+  },
+  {
+   "id": "08_cant_find_file",
+   "want": [
+    "E016"
+   ],
+   "got": [
+    "E016"
+   ],
+   "missing": [],
+   "extra_root": 0,
+   "ok": true,
+   "why": "missing \\include target owns the emergency stop"
+  },
+  {
+   "id": "09_illegal_unit",
+   "want": [
+    "E010"
+   ],
+   "got": [
+    "E010"
+   ],
+   "missing": [],
+   "extra_root": 0,
+   "ok": true,
+   "why": "\\vspace{10} has no unit"
+  },
+  {
+   "id": "10_double_superscript",
+   "want": [
+    "E012"
+   ],
+   "got": [
+    "E012"
+   ],
+   "missing": [],
+   "extra_root": 0,
+   "ok": true,
+   "why": "x^2^3"
+  },
+  {
+   "id": "11_missing_item",
+   "want": [
+    "E018"
+   ],
+   "got": [
+    "E018"
+   ],
+   "missing": [],
+   "extra_root": 0,
+   "ok": true,
+   "why": "itemize without \\item"
+  },
+  {
+   "id": "12_font_not_loadable",
+   "want": [
+    "E015"
+   ],
+   "got": [
+    "E015"
+   ],
+   "missing": [],
+   "extra_root": 0,
+   "ok": true,
+   "why": "TFM missing for ptm"
+  },
+  {
+   "id": "13_capacity_exceeded",
+   "want": [
+    "E008"
+   ],
+   "got": [
+    "E008"
+   ],
+   "missing": [],
+   "extra_root": 0,
+   "ok": true,
+   "why": "self-referencing \\ensuremath"
+  },
+  {
+   "id": "14_warnings_only",
+   "want": [],
+   "got": [],
+   "missing": [],
+   "extra_root": 0,
+   "ok": true,
+   "why": "compiles with undefined ref, citation and an overfull box"
+  },
+  {
+   "id": "15_biblatex_error",
+   "want": [
+    "E022"
+   ],
+   "got": [
+    "E022"
+   ],
+   "missing": [],
+   "extra_root": 0,
+   "ok": true,
+   "why": "biblatex reports a missing database"
+  },
+  {
+   "id": "16_emergency_after_brace",
+   "want": [
+    "E003"
+   ],
+   "got": [
+    "E003"
+   ],
+   "missing": [],
+   "extra_root": 0,
+   "ok": true,
+   "why": "extra } in \\caption owns the emergency stop"
+  }
+ ],
+ "static": [
+  {
+   "id": "s_table_overflow",
+   "want": [
+    "S007"
+   ],
+   "got": [
+    "S007"
+   ],
+   "missing": [],
+   "ok": true,
+   "note": "3 cells in a 2-column tabular"
+  },
+  {
+   "id": "s_package_order",
+   "want": [
+    "S011"
+   ],
+   "got": [
+    "S011"
+   ],
+   "missing": [],
+   "ok": true,
+   "note": "hyperref before booktabs/amsmath"
+  },
+  {
+   "id": "s_label_caption",
+   "want": [
+    "S019",
+    "S003"
+   ],
+   "got": [
+    "S003",
+    "S019"
+   ],
+   "missing": [],
+   "ok": true,
+   "note": "label before caption, plus a missing label"
+  },
+  {
+   "id": "s_braces_and_math",
+   "want": [
+    "S001",
+    "S006",
+    "S009"
+   ],
+   "got": [
+    "S001",
+    "S006",
+    "S009"
+   ],
+   "missing": [],
+   "ok": true,
+   "note": "unclosed brace, odd $, bare underscore"
+  },
+  {
+   "id": "s_graphics_missing",
+   "want": [
+    "S008"
+   ],
+   "got": [
+    "S008"
+   ],
+   "missing": [],
+   "ok": true,
+   "note": "figure file absent"
+  },
+  {
+   "id": "s_clean",
+   "want": [],
+   "got": [
+    "S011"
+   ],
+   "missing": [],
+   "ok": true,
+   "note": "a clean project must produce no error-level finding"
+  }
+ ]
+}

@@ -1,0 +1,147 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "latex-buildsmith result.json",
+ "type": "object",
+ "required": ["skill", "case_id", "status", "artifacts", "build", "diagnostics",
+              "changes", "sources", "checks", "environment"],
+ "properties": {
+  "skill": {
+   "type": "object",
+   "required": ["name", "version"],
+   "properties": {"name": {"const": "latex-buildsmith"}, "version": {"type": "string"}}
+  },
+  "case_id": {"type": ["string", "null"],
+              "description": "echo of the case identifier; null only when the input had none"},
+  "status": {"enum": ["success", "partial", "unable"],
+             "description": "success = clean and converged build; partial = something delivered with a named gap; unable = nothing could be read"},
+  "task": {"type": ["string", "null"]},
+  "artifacts": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": ["path", "type"],
+    "properties": {
+     "path": {"type": "string", "description": "relative to the output directory"},
+     "type": {"enum": ["latex-source", "pdf", "log", "json", "figure", "text"]},
+     "description": {"type": "string"}
+    }
+   }
+  },
+  "tex": {"type": ["string", "null"], "description": "root .tex used for the build"},
+  "pdf": {"type": ["string", "null"]},
+  "build": {
+   "type": ["object", "null"],
+   "properties": {
+    "engine": {"type": "string"},
+    "engine_version": {"type": "string"},
+    "engine_available": {"type": "boolean"},
+    "engines_found": {"type": "array", "items": {"type": "string"}},
+    "passes": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "n": {"type": "integer"},
+       "rc": {"type": "integer"},
+       "duration_s": {"type": "number"},
+       "errors": {"type": "integer"},
+       "warnings": {"type": "integer"},
+       "aux_hash": {"type": "string"},
+       "rerun": {"type": "boolean"}
+      }
+     }
+    },
+    "converged": {"type": "boolean"},
+    "status": {"enum": ["ok", "error", "incomplete", "no_engine", "unknown"]},
+    "bib": {"type": ["object", "null"]},
+    "notes": {"type": "array", "items": {"type": "string"}}
+   }
+  },
+  "diagnostics": {
+   "type": "object",
+   "properties": {
+    "static": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": ["code", "severity", "file", "line", "message"],
+      "properties": {
+       "code": {"type": "string", "pattern": "^[SEWPFG][0-9]{3}$"},
+       "severity": {"enum": ["error", "warning", "info"]},
+       "file": {"type": "string"},
+       "line": {"type": "integer"},
+       "message": {"type": "string"},
+       "hint": {"type": "string"}
+      }
+     }
+    },
+    "runtime": {
+     "type": ["object", "null"],
+     "properties": {
+      "root_causes": {"type": "array"},
+      "errors": {"type": "array"},
+      "warnings": {"type": "array"},
+      "num_errors": {"type": "integer"},
+      "undefined_refs": {"type": "boolean"}
+     }
+    }
+   }
+  },
+  "changes": {
+   "type": "object",
+   "properties": {
+    "applied": {"type": "array"},
+    "rejected": {"type": "array"},
+    "proposed": {"type": "array"},
+    "diffs": {"type": "object"}
+   }
+  },
+  "sources": {
+   "type": ["object", "null"],
+   "properties": {
+    "corpus": {"type": "array"},
+    "numbers": {"type": "array"},
+    "summary": {
+     "type": "object",
+     "properties": {
+      "numbers_total": {"type": "integer"},
+      "numbers_matched": {"type": "integer"},
+      "numbers_unmatched": {"type": "integer"},
+      "citations_missing": {"type": "integer"},
+      "references_missing": {"type": "integer"}
+     }
+    },
+    "citations": {"type": "object"},
+    "references": {"type": "object"}
+   }
+  },
+  "checks": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": ["id", "gate", "passed"],
+    "properties": {
+     "id": {"pattern": "^G[0-9]$"},
+     "gate": {"type": "string"},
+     "passed": {"type": "boolean"},
+     "detail": {"type": "string"}
+    }
+   }
+  },
+  "failed_gates": {"type": "array", "items": {"type": "string"}},
+  "uncertainty": {"type": "array", "items": {"type": "string"}},
+  "limits": {"type": "array", "items": {"type": "string"}},
+  "contract_values": {"type": "object",
+                      "description": "every field named by the case output_contract"},
+  "output_contract": {"type": ["object", "array", "null"]},
+  "environment": {
+   "type": "object",
+   "properties": {
+    "python": {"type": "string"},
+    "platform": {"type": "string"},
+    "generated_at": {"type": "string"},
+    "wall_s": {"type": "number"}
+   }
+  }
+ }
+}

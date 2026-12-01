@@ -1,0 +1,49 @@
+name: verify
+
+# Proves the two claims the skill makes: the code paths behave, and the diagnosis
+# layer keeps its answers. Runs on a clean Ubuntu image with a real TeX Live, so it
+# also proves the skill does not depend on the machine it was written on.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install TeX Live
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            texlive-latex-base texlive-latex-recommended texlive-latex-extra \
+            texlive-fonts-recommended texlive-lang-chinese latexmk biber
+          pdflatex --version | head -1
+
+      - name: Engine-free unit checks and end-to-end examples
+        run: python scripts/selftest.py
+
+      - name: Diagnosis benchmark (16 logs + 6 defect projects)
+        run: python scripts/bench.py
+
+      - name: Demo run produces a contract-shaped result
+        run: |
+          python scripts/cli.py run \
+            --input examples/min-call/input \
+            --out /tmp/out --work /tmp/work
+          python - <<'PY'
+          import json
+          r = json.load(open("/tmp/out/result.json"))
+          assert r["status"] == "success", r["status"]
+          assert not r["failed_gates"], r["failed_gates"]
+          assert set(r["checks"][0]) >= {"id", "gate", "passed"}
+          print("gates:", [(g["id"], g["passed"]) for g in r["checks"]])
+          PY
