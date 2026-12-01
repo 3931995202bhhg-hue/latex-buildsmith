@@ -36,6 +36,7 @@ the list short enough to act on:
 | E023 | Class … Error | template rejected an option / required field | check the class documentation |
 | E024 | inputenc/Unicode error | character not in the encoding/font | LaTeX equivalent or switch engine |
 | E025 | Missing \end / \} / \endgroup | unclosed group or environment | close it before the reported line |
+| E027 | `\begin{x} on input line N ended by \end{document}` | an environment is never closed | add the missing `\end{...}`; TeX reports it far from the real line |
 | E999 | unclassified | new failure mode | read the surrounding log lines and record it in `uncertainty` |
 
 ## Warning classes

@@ -29,6 +29,7 @@ Every finding carries a stable code, so a reviewer can grep a log, a `changes.js
 | S018 | info | non-ASCII character under pdfLaTeX | may typeset or fail depending on font/encoding | automatic (F001) with a known LaTeX equivalent |
 | S020 | error | ≥8 CJK characters and no `ctex`/`xeCJK` loaded | compiles, but the PDF silently drops every CJK glyph | proposal (P106) |
 | S019 | warning | `\label` before `\caption` inside a float | `\ref` returns the section number, not the figure | proposal |
+| S023 | warning | an option in `\documentclass[...]` is not declared by the project's own `.cls` | the class silently ignores it and the layout is not what the author expects | proposal |
 | S022 | error | more than one `\documentclass` | usually an `\input` file that should not be a root | proposal |
 
 Rules are comment- and verbatim-aware: a brace inside `\verb|{|`, `\begin{verbatim}` or after

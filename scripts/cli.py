@@ -208,6 +208,8 @@ def scaffold_project(root, work=None, cls=None, cjk=False):
         re.search(r"[\u4e00-\u9fff]", open(os.path.join(root, t), "rb").read().decode("utf-8", "replace"))
         for t in [] )
     engine = "xelatex" if (cjk or engine == "xelatex") else engine
+    if cjk and not classes and has_pkg("ctex"):
+        cls = "ctexart"        # the CJK-aware article class, when the distribution has it
     wanted = ["amsmath", "amssymb", "graphicx", "booktabs", "hyperref"]
     if cjk:
         wanted = ["ctex"] + wanted

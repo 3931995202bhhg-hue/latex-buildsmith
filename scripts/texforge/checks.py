@@ -350,6 +350,34 @@ def check_cjk(lines, path, engine, diags, packages=()):
                     f"{hits} CJK characters and no CJK package loaded", hint, fixable=True))
 
 
+def check_class_options(root, project, diags):
+    r"""Options passed to \documentclass that the class does not declare."""
+    cls_file = getattr(project, "class_file", None)
+    main = getattr(project, "main_tex", None)
+    if not cls_file or not main:
+        return
+    cls_path = os.path.join(root, cls_file)
+    tex_path = os.path.join(root, main)
+    if not (os.path.exists(cls_path) and os.path.exists(tex_path)):
+        return
+    cls_text = open(cls_path, "rb").read().decode("utf-8", "replace")
+    declared = set(re.findall(r"\\DeclareOption\*?\{([^}]+)\}", cls_text))
+    inherited = set(re.findall(r"\\DeclareOption\*?\{\*?\}", cls_text))  # \DeclareOption*{}
+    if not declared and not inherited:
+        return
+    lines = textext.mask_source("\n".join(textext.read_lines(tex_path)))
+    for ln in lines:
+        m = re.search(r"\\documentclass\[([^]]*)\]", ln.masked)
+        if not m:
+            continue
+        for opt in [o.strip() for o in m.group(1).split(",") if o.strip()]:
+            base = opt.split("=")[0].strip()
+            if base and base not in declared and not inherited:
+                diags.append(_d("S023", "warning", main, ln.no,
+                                f"\\documentclass option '{base}' is not declared by {cls_file}",
+                                f"{cls_file} declares: {', '.join(sorted(declared)[:8])}"))
+
+
 def check_package_order(packages, path, diags):
     names = [p["name"] for p in packages]
     if "hyperref" in names:
@@ -399,6 +427,7 @@ def run(root, project):
                   packages=[p['name'] for p in project.packages])
 
     check_graphics(root, project.graphics, diags)
+    check_class_options(root, project, diags)
     check_package_order(project.packages, project.main_tex, diags)
 
     # de-duplicate identical (code,file,line,message)
