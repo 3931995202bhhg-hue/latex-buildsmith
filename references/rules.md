@@ -49,6 +49,7 @@ rebuild shows no improvement the batch is reverted and recorded under `changes.r
 | F005 | insert `\graphicspath{{figures/}{img/}}` when figures live in sub-directories | rebuild must not add errors |
 | F101 | load the package that defines an undefined command (`\toprule`→booktabs, `\mathbb`→amssymb, `\SI`→siunitx, `\cref`→cleveref, …) | rebuild must reduce the error count |
 | F102 | escape a bare `&` in running text (not inside a tabular) | rebuild must reduce the error count |
+| F106 | rewrite a `\ref` key that has exactly one close label (`sec:result` → `sec:results`) | only offered when the document already compiles; rebuild must clear the undefined-reference warning |
 
 ## Proposals (`P1xx`)
 
@@ -61,6 +62,7 @@ rebuild shows no improvement the batch is reverted and recorded under `changes.r
 | P102 | missing package/class file | install it (`tlmgr install …`, `mpm --install=…`) or vendor it next to the main `.tex` |
 | P103 | "Missing $ inserted" | wrap the math token in `$…$` or escape it; a blind wrap can change meaning |
 | P104 | brace imbalance / runaway argument | inspect the paragraph *above* the reported line |
+| P108 | `\includegraphics` target missing but a file with the same stem exists | rewrite the path relative to the file that contains the command, then rebuild |
 | P107 | overfull/underfull box reported by the engine | restructure the paragraph or table at the reported line range; do not scale the page |
 | P106 | CJK text without `ctex`/`xeCJK` | add the package (and a covering font); do not accept a blank-glyph PDF |
 | P105 | `&` inside a tabular | fix the column count or the row, do not escape it |

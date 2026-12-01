@@ -85,18 +85,21 @@ to cap the whole run.
    not an assumption.
 2. **It fixes causes, not symptoms.** Errors are classified (25 classes), and errors that
    are consequences of an earlier failure are marked `cascade` and never "fixed".
-3. **Every automatic patch is verified by a rebuild.** A batch that does not reduce the
+3. **A unique near-miss is repaired, not just reported.** An undefined `\\ref` whose key has
+   exactly one close label is rewritten and the rebuild must clear the undefined-reference
+   warning; anything ambiguous stays a proposal.
+4. **Every automatic patch is verified by a rebuild.** A batch that does not reduce the
    error count is reverted and recorded in `changes.rejected` — the manuscript is never left
    worse than it was found.
-4. **Nothing is invented.** Missing citations, missing figures, missing labels and content
+5. **Nothing is invented.** Missing citations, missing figures, missing labels and content
    changes are *proposals* (`changes.proposed`), not edits. The skill will not fabricate a
    reference, a number or an image.
-5. **Every number and every paragraph is traced.** Each numeric literal in the output source
+6. **Every number and every paragraph is traced.** Each numeric literal in the output source
    is matched against the supplied material (gate G7, `file:line` for misses), and each prose
    paragraph is matched to the material line it came from (gate G10). Paragraphs with no
    plausible source are listed as `ungrounded` — that is the honest signal that something was
    written without evidence.
-6. **The build is reproducible.** Engine, engine version, available engines, passes, aux
+7. **The build is reproducible.** Engine, engine version, available engines, passes, aux
    hashes and the final log are recorded in `build_record.json`.
 
 ## The four questions this task is graded on

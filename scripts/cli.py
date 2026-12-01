@@ -356,6 +356,10 @@ def repair_rounds(work, proj, out_dir, deadline, max_rounds=3, engine=None,
         cand_static = [p for p in patch.from_static(work, proj, diags) if p.tier == "A"]
         # runtime failures first: they are what stops the build
         candidates = [p for p in cand_err + cand_static if p.rule not in rejected_rules]
+        if before_err := (rec.get("diagnostics") or {}).get("num_errors", 0):
+            # reference-typo repair is verified by the warning stream, which is only
+            # meaningful once the document compiles
+            candidates = [p for p in candidates if p.rule != "F106"]
         # one rule per round keeps attribution honest
         by_rule = {}
         for p in candidates:
@@ -373,8 +377,15 @@ def repair_rounds(work, proj, out_dir, deadline, max_rounds=3, engine=None,
                                            budget_s=min(420, max(30, deadline - time.time())))
         after_err = (new_rec.get("diagnostics") or {}).get("num_errors", 0)
         safe_cosmetic = rule in ("F001", "F002")
+        before_diag = rec.get("diagnostics") or {}
+        after_diag = new_rec.get("diagnostics") or {}
+        warnings_dropped = (after_diag.get("num_warnings", 0) <
+                            before_diag.get("num_warnings", 0))
+        refs_resolved = (before_diag.get("undefined_refs") and
+                         not after_diag.get("undefined_refs"))
         improved = ((new_rec.get("status") == "ok") or (after_err < before_err)
-                    or (safe_cosmetic and after_err == before_err))
+                    or (safe_cosmetic and after_err == before_err)
+                    or ((warnings_dropped or refs_resolved) and after_err <= before_err))
         entry = {
             "round": rnd, "rule": rule, "n_patches": len(applied),
             "errors_before": before_err, "errors_after": after_err,

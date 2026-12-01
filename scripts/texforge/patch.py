@@ -150,6 +150,35 @@ def from_static(root, project, diags):
                                  "figures are in subdirectories but no \\graphicspath is declared",
                                  kind="insert"))
 
+    # mechanical fixes for a *unique* near miss: rewrite the key, then let the rebuild
+    # decide (a wrong guess is reverted by the verification loop like any other patch)
+    for d in diags:
+        if d["code"] == "S003" and "did you mean" in (d.get("hint") or ""):
+            m = re.search(r"did you mean '([^']+)'", d["hint"])
+            if m and 1 <= d["line"] <= len(lines):
+                key = re.search(r"label '([^']+)'", d["message"])
+                if key:
+                    raw = lines[d["line"] - 1]
+                    fixed = re.sub(r"(\\(?:ref|eqref|autoref|cref|Cref|nameref|pageref|vref)\{)"
+                                   + re.escape(key.group(1)) + r"(\})",
+                                   lambda mm: mm.group(1) + m.group(1) + mm.group(2), raw)
+                    if fixed != raw:
+                        patches.append(Patch("F106", "A", d["file"], d["line"], raw, fixed,
+                                             f"reference key '{key.group(1)}' has exactly one close "
+                                             f"label '{m.group(1)}'; rewrite and verify by rebuild"))
+        if d["code"] == "S008" and "exists:" in (d.get("hint") or ""):
+            m = re.search(r"exists: (.+?) —", d["hint"])
+            g = re.search(r"figure file for '([^']+)'", d["message"])
+            if m and g and 1 <= d["line"] <= len(lines):
+                raw = lines[d["line"] - 1]
+                target = g.group(1)
+                fixed = raw.replace("{" + target + "}", "{" + m.group(1) + "}")
+                if fixed != raw:
+                    patches.append(Patch("P108", "B", d["file"], d["line"], raw, fixed,
+                                         f"figure '{target}' is missing but '{m.group(1)}' exists "
+                                         f"in the project; rewrite the path relative to this file "
+                                         f"and rebuild"))
+
     # proposals only -------------------------------------------------------
     for d in diags:
         if d["code"] in ("S003", "S005", "S014"):
